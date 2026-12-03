@@ -1,0 +1,28 @@
+# DEV ONLY overlay: replaces the ČDK login API with dev/kramerius-mock.conf.
+#   docker compose -f docker-compose.yml -f docker-compose.dev.yml up -d --build
+# See "Testing admin locally" in README.md.
+
+services:
+  kramerius-mock:
+    image: nginx:1.27-alpine
+    volumes:
+      - ./dev/kramerius-mock.conf:/etc/nginx/conf.d/default.conf:ro
+    ports:
+      - "${KRAMERIUS_MOCK_PORT:-8091}:80"
+
+  frontend:
+    environment:
+      # Called by the browser, so it must be the host-published address.
+      VITE_CDK_API_URL: "http://127.0.0.1:${KRAMERIUS_MOCK_PORT:-8091}"
+
+  forms:
+    environment:
+      KRAMERIUS_API_URL: "http://kramerius-mock"
+    depends_on:
+      - kramerius-mock
+
+  status:
+    environment:
+      KRAMERIUS_API_URL: "http://kramerius-mock"
+    depends_on:
+      - kramerius-mock

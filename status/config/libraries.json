@@ -1,0 +1,493 @@
+{
+  "version": 1,
+  "portal": {
+    "base_url": "https://ceskadigitalniknihovna.cz",
+    "label": "Portál CDK",
+    "shell": {
+      "home_url": "https://ceskadigitalniknihovna.cz/",
+      "search_api_url": "https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0/search?q=*:*&rows=0&wt=json",
+      "search_min_results": 1000000,
+      "search_results_json_path": "response.numFound",
+      "thresholds": {
+        "home_warn_sec": 4.0,
+        "home_fail_sec": 15.0,
+        "search_warn_sec": 6.0,
+        "search_fail_sec": 20.0
+      },
+      "search_request_template": {
+        "url": "https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0/search",
+        "q_template": "(title.search:({term})^3 OR titles.search:({term}) OR authors.search:({term})^2 OR keywords.search:({term}) OR genres.search:({term}) OR text_ocr:({term})^0.1 OR id_isbn:({term}) OR shelf_locators:({term}) OR title.search:({ascii_term})^1.5 OR titles.search:({ascii_term})^0.8 OR authors.search:({ascii_term})^1.5 OR text_ocr:({ascii_term})^0.05) AND (model:monograph^8 OR model:monographunit^2 OR model:periodical^10 OR model:article^2 OR model:map^2 OR model:graphic^2 OR model:manuscript^2 OR model:archive^2 OR model:sheetmusic^2 OR model:soundrecording^2 OR model:supplement^2 OR model:convolute^2 OR model:collection^2)",
+        "fq": "(model:monograph OR model:monographunit OR model:periodical OR model:article OR model:map OR model:graphic OR model:manuscript OR model:archive OR model:sheetmusic OR model:soundrecording OR model:supplement OR model:convolute OR model:collection)",
+        "wt": "json",
+        "fl": "pid,accessibility,model,authors,titles.search,title.search,root.title,date.str,title.search_*,collection.desc,collection.desc_*,licenses,contains_licenses,licenses_of_ancestors,count_page,languages.facet,root.pid,licenses.facet,own_parent.pid,own_parent.model,own_model_path,date_range_start.year,date_range_start.month,date_range_start.day,count_monograph_unit,root.model",
+        "facet": true,
+        "facet_mincount": 1,
+        "facet_fields": [
+          "licenses.facet",
+          "model",
+          "authors.facet",
+          "languages.facet",
+          "genres.facet",
+          "keywords.facet",
+          "geographic_names.facet",
+          "publishers.facet",
+          "publication_places.facet",
+          "cdk.collection"
+        ],
+        "facet_threads": -1,
+        "sort": "score desc",
+        "start": 0,
+        "rows": 60
+      },
+      "search_terms": [
+        "Babička",
+        "Máchův Máj",
+        "Karel Čapek",
+        "Božena Němcová",
+        "Kytice",
+        "Jan Neruda",
+        "Praha",
+        "Staré pověsti české",
+        "Josef Lada",
+        "Jan Amos Komenský",
+        "Karel Hynek Mácha",
+        "Jirásek",
+        "RUR",
+        "Psohlavci",
+        "Karel IV",
+        "Dějiny národa českého",
+        "Dvořák",
+        "Bedřich Smetana",
+        "Národní divadlo",
+        "Československo",
+        "Máj",
+        "Velká Morava"
+      ]
+    },
+    "api_base_url": "https://api.ceskadigitalniknihovna.cz",
+    "index_facet_url": "https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0/search?q=*:*&rows=0&facet=true&facet.field=cdk.collection&facet.limit=200&facet.mincount=0&wt=json",
+    "index_facet_field": "cdk.collection",
+    "index_collapse_ratio": 0.5
+  },
+  "roi_defaults": {
+    "test": {
+      "mode": "rect",
+      "x": 0,
+      "y": 0,
+      "w": 1920,
+      "h": 56
+    },
+    "main": {
+      "mode": "auto",
+      "w": 200,
+      "h": 200,
+      "viewport_rect": [
+        610,
+        108,
+        705,
+        972
+      ],
+      "step": 40,
+      "min_std": 15.0
+    }
+  },
+  "thresholds_defaults": {
+    "meta_warn_sec": 1.5,
+    "meta_fail_sec": 5.0,
+    "image_warn_sec": 3.0,
+    "image_fail_sec": 8.0,
+    "visual_warn_sec": 5.0,
+    "visual_fail_sec": 20.0,
+    "image_min_bytes": 2048
+  },
+  "tier_weights": {
+    "critical": 3.0,
+    "major": 2.0,
+    "minor": 1.0
+  },
+  "libraries": [
+    {
+      "id": "mzk",
+      "label": "Moravská zemská knihovna v Brně",
+      "short_label": "MZK",
+      "tier": "critical",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/mzk/logo",
+      "site_url": "https://www.digitalniknihovna.cz/mzk",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:9ebcb206-24b7-4dc7-b367-3d9ad7179c23?page=uuid:71a80bc3-9361-4d5e-8207-179aba225342&source=mzk",
+        "uuid": "uuid:9ebcb206-24b7-4dc7-b367-3d9ad7179c23",
+        "page_uuid": "uuid:71a80bc3-9361-4d5e-8207-179aba225342"
+      },
+      "probes": {
+        "item_url": "https://api.kramerius.mzk.cz/search/api/client/v7.0/items/uuid:9ebcb206-24b7-4dc7-b367-3d9ad7179c23/info",
+        "image_url": "https://api.kramerius.mzk.cz/search/iiif/uuid:71a80bc3-9361-4d5e-8207-179aba225342/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.2. Registry: 61854 public documents, 9.0M pages.",
+      "cdk_collection": "mzk"
+    },
+    {
+      "id": "nkp",
+      "label": "Národní knihovna České republiky",
+      "short_label": "NK ČR",
+      "tier": "critical",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/nkp7/logo",
+      "site_url": "https://kramerius7.nkp.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:598f8f60-babc-11ea-998c-005056827e51?page=uuid:df01b744-3bfb-424f-8fc3-11ba434b4fde&source=nkp",
+        "uuid": "uuid:598f8f60-babc-11ea-998c-005056827e51",
+        "page_uuid": "uuid:df01b744-3bfb-424f-8fc3-11ba434b4fde"
+      },
+      "probes": {
+        "item_url": "https://api.kramerius7.nkp.cz/search/api/client/v7.0/items/uuid:598f8f60-babc-11ea-998c-005056827e51/info",
+        "image_url": "https://api.kramerius7.nkp.cz/search/iiif/uuid:df01b744-3bfb-424f-8fc3-11ba434b4fde/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.2 instance (registry code nkp7); CDK's own source code is 'nkp'. The registry also lists a legacy Kramerius 5 instance at www.ndk.cz which 404s on this document. This document also exists in MZK's repository, and without the explicit &source=nkp parameter CDK serves it from MZK - which would have attributed NK's render time to MZK's stack. Registry: 43138 public documents, 14.8M pages.",
+      "cdk_collection": "nkp"
+    },
+    {
+      "id": "knav",
+      "label": "Knihovna Akademie věd ČR",
+      "short_label": "KNAV",
+      "tier": "major",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/knav/logo",
+      "site_url": "https://kramerius.lib.cas.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:71369c9c-8401-4cb6-bb85-7e6864aa93fd?page=uuid:58c5fe86-c3d0-4045-a359-5109dffdc507&source=knav",
+        "uuid": "uuid:71369c9c-8401-4cb6-bb85-7e6864aa93fd",
+        "page_uuid": "uuid:58c5fe86-c3d0-4045-a359-5109dffdc507"
+      },
+      "probes": {
+        "item_url": "https://kramerius.lib.cas.cz/search/api/client/v7.0/items/uuid:71369c9c-8401-4cb6-bb85-7e6864aa93fd/info",
+        "image_url": "https://kramerius.lib.cas.cz/search/iiif/uuid:58c5fe86-c3d0-4045-a359-5109dffdc507/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.2. Registry: 2859 public documents, 1.4M pages.",
+      "cdk_collection": "knav"
+    },
+    {
+      "id": "mlp",
+      "label": "Městská knihovna v Praze",
+      "short_label": "MKP",
+      "tier": "major",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/mlp/logo",
+      "site_url": "https://www.digitalniknihovna.cz/mlp",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:82510f6f-6c4f-494d-bdf8-079e76fb487a?page=uuid:34e20481-5395-11e8-870f-001b63bd97ba&source=mlp",
+        "uuid": "uuid:82510f6f-6c4f-494d-bdf8-079e76fb487a",
+        "page_uuid": "uuid:34e20481-5395-11e8-870f-001b63bd97ba"
+      },
+      "probes": {
+        "item_url": "https://k7.mlp.cz/search/api/client/v7.0/items/uuid:82510f6f-6c4f-494d-bdf8-079e76fb487a/info",
+        "image_url": "https://k7.mlp.cz/search/iiif/uuid:34e20481-5395-11e8-870f-001b63bd97ba/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1.2. Registry code is mlp, not mkp. Registry: 5644 public documents, 872k pages.",
+      "cdk_collection": "mlp"
+    },
+    {
+      "id": "vkol",
+      "label": "Vědecká knihovna v Olomouci",
+      "short_label": "VKOL",
+      "tier": "major",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/vkol/logo",
+      "site_url": "https://kramerius.vkol.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:fcf762ac-66af-40fb-9d9f-b3135e0a8e4d?page=uuid:21bb6cf6-f0fc-11ee-9dd9-90b11c419e63&source=vkol",
+        "uuid": "uuid:fcf762ac-66af-40fb-9d9f-b3135e0a8e4d",
+        "page_uuid": "uuid:21bb6cf6-f0fc-11ee-9dd9-90b11c419e63"
+      },
+      "probes": {
+        "item_url": "https://kramerius.vkol.cz/search/api/client/v7.0/items/uuid:fcf762ac-66af-40fb-9d9f-b3135e0a8e4d/info",
+        "image_url": "https://kramerius.vkol.cz/search/iiif/uuid:21bb6cf6-f0fc-11ee-9dd9-90b11c419e63/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1.1. Registry: 2960 public documents, 3.3M pages.",
+      "cdk_collection": "vkol"
+    },
+    {
+      "id": "svkhk",
+      "label": "Studijní a vědecká knihovna v Hradci Králové",
+      "short_label": "SVK HK",
+      "tier": "major",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/svkhk/logo",
+      "site_url": "https://kramerius.svkhk.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:6bd98ce1-d350-45fc-b035-c76fd37b100b?page=uuid:49ed84bf-5c37-11e9-bd4e-00155d012102&source=svkhk",
+        "uuid": "uuid:6bd98ce1-d350-45fc-b035-c76fd37b100b",
+        "page_uuid": "uuid:49ed84bf-5c37-11e9-bd4e-00155d012102"
+      },
+      "probes": {
+        "item_url": "https://kramerius.svkhk.cz/search/api/client/v7.0/items/uuid:6bd98ce1-d350-45fc-b035-c76fd37b100b/info",
+        "image_url": "https://kramerius.svkhk.cz/search/iiif/uuid:49ed84bf-5c37-11e9-bd4e-00155d012102/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": {
+        "main": {
+          "mode": "rect",
+          "x": 1110,
+          "y": 868,
+          "w": 200,
+          "h": 200
+        }
+      },
+      "thresholds": null,
+      "notes": "Kramerius 7.0.41. Registry: 3012 public documents, 913230 pages. MAIN ROI is pinned to a stable scan text patch.",
+      "cdk_collection": "svkhk"
+    },
+    {
+      "id": "cuni",
+      "label": "Univerzita Karlova",
+      "short_label": "UK",
+      "tier": "major",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/cuni/logo",
+      "site_url": "https://kramerius.cuni.cz/uk",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:cf1a392c-f498-48b9-b9e4-6a1d68425fd1?page=uuid:2d09414c-9ed6-4a9c-9f4f-d41cf5a57747&source=cuni",
+        "uuid": "uuid:cf1a392c-f498-48b9-b9e4-6a1d68425fd1",
+        "page_uuid": "uuid:2d09414c-9ed6-4a9c-9f4f-d41cf5a57747"
+      },
+      "probes": {
+        "item_url": "https://kramerius.cuni.cz/search/api/client/v7.0/items/uuid:cf1a392c-f498-48b9-b9e4-6a1d68425fd1/info",
+        "image_url": "https://kramerius.cuni.cz/search/iiif/uuid:2d09414c-9ed6-4a9c-9f4f-d41cf5a57747/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1. Registry: 35138 public documents, 475865 pages.",
+      "cdk_collection": "cuni"
+    },
+    {
+      "id": "uzei",
+      "label": "Knihovna Antonína Švehly",
+      "short_label": "KAŠ",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/uzei/logo",
+      "site_url": "https://dk.uzei.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:aac36736-abad-4f05-a5ad-460aacfb2d02?page=uuid:0c328a1b-33e2-11f1-b826-001b63bd97ba&source=uzei",
+        "uuid": "uuid:aac36736-abad-4f05-a5ad-460aacfb2d02",
+        "page_uuid": "uuid:0c328a1b-33e2-11f1-b826-001b63bd97ba"
+      },
+      "probes": {
+        "item_url": "https://kramerius.uzei.cz/search/api/client/v7.0/items/uuid:aac36736-abad-4f05-a5ad-460aacfb2d02/info",
+        "image_url": "https://kramerius.uzei.cz/search/iiif/uuid:0c328a1b-33e2-11f1-b826-001b63bd97ba/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.1.0. Registry: 2769 public documents, 542175 pages. API host is kramerius.uzei.cz; reader site is dk.uzei.cz.",
+      "cdk_collection": "uzei"
+    },
+    {
+      "id": "svkkl",
+      "label": "Středočeská knihovna v Kladně",
+      "short_label": "SVK Kladno",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/svkkl/logo",
+      "site_url": "https://kramerius.svkkl.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:e9594658-6610-4ec1-8d9e-b1e1e0e16087?page=uuid:4b635575-dce5-11e4-a785-005056b5ed69&source=svkkl",
+        "uuid": "uuid:e9594658-6610-4ec1-8d9e-b1e1e0e16087",
+        "page_uuid": "uuid:4b635575-dce5-11e4-a785-005056b5ed69"
+      },
+      "probes": {
+        "item_url": "https://kramerius.svkkl.cz/search/api/client/v7.0/items/uuid:e9594658-6610-4ec1-8d9e-b1e1e0e16087/info",
+        "image_url": "https://kramerius.svkkl.cz/search/iiif/uuid:4b635575-dce5-11e4-a785-005056b5ed69/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.2.1. Registry: 535 public documents, 156168 pages.",
+      "cdk_collection": "svkkl"
+    },
+    {
+      "id": "kfbz",
+      "label": "Krajská knihovna Františka Bartoše ve Zlíně",
+      "short_label": "KFBZ",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/kfbz/logo",
+      "site_url": "https://kramerius.kfbz.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:07aba81a-013a-420e-bd58-c68335f22c18?page=uuid:46509ecb-7c80-11ed-ae97-001b63bd97ba&source=kfbz",
+        "uuid": "uuid:07aba81a-013a-420e-bd58-c68335f22c18",
+        "page_uuid": "uuid:46509ecb-7c80-11ed-ae97-001b63bd97ba"
+      },
+      "probes": {
+        "item_url": "https://kramerius.kfbz.cz/search/api/client/v7.0/items/uuid:07aba81a-013a-420e-bd58-c68335f22c18/info",
+        "image_url": "https://kramerius.kfbz.cz/search/iiif/uuid:46509ecb-7c80-11ed-ae97-001b63bd97ba/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.2.1. Registry: 126 public documents, 55183 pages.",
+      "cdk_collection": "kfbz"
+    },
+    {
+      "id": "tul",
+      "label": "Technická univerzita v Liberci",
+      "short_label": "TUL",
+      "tier": "minor",
+      "weight": null,
+      "enabled": false,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/tul/logo",
+      "site_url": "https://kramerius.tul.cz/",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:1b2a4b2c-f38d-4be6-a6c0-6c01f4591afc?page=uuid:7cded7f2-002c-4b83-b47e-ee2d0c7f4ddf&source=tul",
+        "uuid": "uuid:1b2a4b2c-f38d-4be6-a6c0-6c01f4591afc",
+        "page_uuid": "uuid:7cded7f2-002c-4b83-b47e-ee2d0c7f4ddf"
+      },
+      "probes": {
+        "item_url": "https://kramerius.tul.cz/search/api/client/v7.0/items/uuid:1b2a4b2c-f38d-4be6-a6c0-6c01f4591afc/info",
+        "image_url": "https://kramerius.tul.cz/search/iiif/uuid:7cded7f2-002c-4b83-b47e-ee2d0c7f4ddf/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1. Disabled: no public document exists in CDK (registry reports 0 public documents), so the image probe is always 403 and the viewer shows an access dialog. Enable once TUL publishes public documents.",
+      "cdk_collection": "tul"
+    },
+    {
+      "id": "nik",
+      "label": "Národní institut pro kulturu",
+      "short_label": "NIK",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/nik/logo",
+      "site_url": "https://kramerius.idu.cz/",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:906c4305-58e1-11e8-bb55-525400560304?page=uuid:90dc428a-58e1-11e8-bb55-525400560304&source=nik",
+        "uuid": "uuid:906c4305-58e1-11e8-bb55-525400560304",
+        "page_uuid": "uuid:90dc428a-58e1-11e8-bb55-525400560304"
+      },
+      "probes": {
+        "item_url": "https://kramerius.idu.cz/search/api/client/v7.0/items/uuid:906c4305-58e1-11e8-bb55-525400560304/info",
+        "image_url": "https://kramerius.idu.cz/search/api/client/v7.0/items/uuid:90dc428a-58e1-11e8-bb55-525400560304/image/preview",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.1.3.1. Registry: 106 public documents, 66438 pages. IIIF returns 500 here; CDK falls back to items/{uuid}/image, so the probe uses image/preview (~99 kB).",
+      "cdk_collection": "nik"
+    },
+    {
+      "id": "kkp",
+      "label": "Krajská knihovna v Pardubicích",
+      "short_label": "KK Pardubice",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/kkp/logo",
+      "site_url": "https://kramerius.knihovna-pardubice.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:e5cd59af-6e59-44d5-be35-9716c706af9e?page=uuid:1cbcc718-331b-11ec-a6f0-001b63bd97ba&source=kkp",
+        "uuid": "uuid:e5cd59af-6e59-44d5-be35-9716c706af9e",
+        "page_uuid": "uuid:1cbcc718-331b-11ec-a6f0-001b63bd97ba"
+      },
+      "probes": {
+        "item_url": "https://kramerius.knihovna-pardubice.cz/search/api/client/v7.0/items/uuid:e5cd59af-6e59-44d5-be35-9716c706af9e/info",
+        "image_url": "https://kramerius.knihovna-pardubice.cz/search/iiif/uuid:1cbcc718-331b-11ec-a6f0-001b63bd97ba/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1. Registry: 233 public documents, 54175 pages.",
+      "cdk_collection": "kkp"
+    },
+    {
+      "id": "nulk",
+      "label": "Národní ústav lidové kultury",
+      "short_label": "NÚLK",
+      "tier": "minor",
+      "weight": null,
+      "enabled": true,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/nulk/logo",
+      "site_url": "https://kramerius.nulk.cz/",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:e367b739-3e39-4638-ae44-ae0c505fdb10?page=uuid:011f7166-3ec1-11eb-a620-000c29086a30&source=nulk",
+        "uuid": "uuid:e367b739-3e39-4638-ae44-ae0c505fdb10",
+        "page_uuid": "uuid:011f7166-3ec1-11eb-a620-000c29086a30"
+      },
+      "probes": {
+        "item_url": "https://kramerius.nulk.cz/search/api/client/v7.0/items/uuid:e367b739-3e39-4638-ae44-ae0c505fdb10/info",
+        "image_url": "https://kramerius.nulk.cz/search/iiif/uuid:011f7166-3ec1-11eb-a620-000c29086a30/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1.1. Registry: 76 public documents, 25254 pages.",
+      "cdk_collection": "nulk"
+    },
+    {
+      "id": "kkkv",
+      "label": "Krajská knihovna Karlovy Vary",
+      "short_label": "KK Karlovy Vary",
+      "tier": "minor",
+      "weight": null,
+      "enabled": false,
+      "logo_url": "https://registr.digitalniknihovna.cz/api/libraries/kkkv/logo",
+      "site_url": "https://kramerius.knihovnakv.cz",
+      "sample_doc": {
+        "portal_url": "https://ceskadigitalniknihovna.cz/view/uuid:2c2d253d-4c2b-49b0-a1a7-e23b7c2f1b01?page=uuid:12d9dd39-7cd2-4bec-b875-77939b20f32a&source=kkkv",
+        "uuid": "uuid:2c2d253d-4c2b-49b0-a1a7-e23b7c2f1b01",
+        "page_uuid": "uuid:12d9dd39-7cd2-4bec-b875-77939b20f32a"
+      },
+      "probes": {
+        "item_url": "https://kramerius.knihovnakv.cz/search/api/client/v7.0/items/uuid:2c2d253d-4c2b-49b0-a1a7-e23b7c2f1b01/info",
+        "image_url": "https://kramerius.knihovnakv.cz/search/iiif/uuid:12d9dd39-7cd2-4bec-b875-77939b20f32a/full/!640,640/0/default.jpg",
+        "item_expect_json_key": "data.metadata",
+        "headers": {}
+      },
+      "roi": null,
+      "thresholds": null,
+      "notes": "Kramerius 7.2.1. Disabled: CDK indexes only 10 loose records (pages/issues without their documents), so no KKKV document can be opened in CDK. The library's own API and IIIF work. Enable once CDK indexes the collection.",
+      "cdk_collection": "kkkv"
+    }
+  ]
+}

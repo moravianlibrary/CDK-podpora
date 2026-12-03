@@ -1,0 +1,73 @@
+# Settings come from .env next to this file (see .env.example).
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "5"
+
+services:
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Containerfile
+      args:
+        VITE_BASE_PATH: "${VITE_BASE_PATH:-/}"
+    ports:
+      - "${FRONTEND_PORT:-8090}:8080"
+    environment:
+      FORMS_UPSTREAM: "http://forms:8000"
+      STATUS_UPSTREAM: "http://status:8000"
+      VITE_GA_MEASUREMENT_ID: "${VITE_GA_MEASUREMENT_ID:-}"
+      VITE_CDK_API_URL: "${VITE_CDK_API_URL:-https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0}"
+      VITE_CDK_CLIENT_URL: "${VITE_CDK_CLIENT_URL:-https://ceskadigitalniknihovna.cz}"
+      VITE_SUPPORT_EMAIL: "${VITE_SUPPORT_EMAIL:-info@ceskadigitalniknihovna.cz}"
+      VITE_ADMIN_ROLES: "${ADMIN_ROLES:-kramerius_admin,k4_admins}"
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      forms:
+        condition: service_healthy
+      status:
+        condition: service_started
+
+  forms:
+    build:
+      context: ./forms
+      dockerfile: Containerfile
+    environment:
+      SLACK_WEBHOOK_URL: "${SLACK_WEBHOOK_URL:-}"
+      KRAMERIUS_API_URL: "${KRAMERIUS_API_URL:-https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0}"
+      KRAMERIUS_ADMIN_ROLES: "${ADMIN_ROLES:-kramerius_admin,k4_admins}"
+      TRUSTED_PROXY_HOPS: "${FORMS_TRUSTED_PROXY_HOPS:-1}"
+    volumes:
+      - forms-submissions:/data
+    restart: unless-stopped
+    logging: *logging
+
+  status:
+    build:
+      context: ./status
+      dockerfile: Containerfile
+    env_file:
+      - path: ./status/.env
+        required: false
+    environment:
+      ADMIN_TOKEN: ""
+      KRAMERIUS_API_URL: "${KRAMERIUS_API_URL:-https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0}"
+      KRAMERIUS_ADMIN_ROLES: "${ADMIN_ROLES:-kramerius_admin,k4_admins}"
+      WHITELISTED_IPS: ""
+      SLACK_WEBHOOK_URL: "${CDK_BOT_SLACK_WEBHOOK_URL:-}"
+      SLACK_WEBHOOK_URL_CRITICAL: "${CDK_BOT_SLACK_WEBHOOK_URL_CRITICAL:-}"
+      DATA_DIR: /data
+      LIBRARIES_CONFIG_PATH: /config/libraries.json
+    volumes:
+      - ./status/config:/config:ro
+      - status-data:/data
+    shm_size: 1gb
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  forms-submissions:
+  status-data:

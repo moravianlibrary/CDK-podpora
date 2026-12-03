@@ -1,0 +1,15 @@
+.DS_Store
+.env
+.env.*
+.git/
+.idea/
+.vscode/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+tests/
+data/
+roi_shots/
+node_modules/
+dist/

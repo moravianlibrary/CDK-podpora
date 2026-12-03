@@ -1,0 +1,95 @@
+server {
+    listen 8080;
+    server_name _;
+    server_tokens off;
+
+    root /usr/share/nginx/html;
+    index index.html;
+
+    gzip on;
+    gzip_vary on;
+    gzip_min_length 1024;
+    gzip_types text/css application/javascript application/json image/svg+xml;
+
+    client_max_body_size 128k;
+
+    include /etc/nginx/snippets/security-headers.conf;
+
+    location = /healthz {
+        access_log off;
+        default_type text/plain;
+        return 200 "ok\n";
+    }
+
+    # Runtime settings, written at container start.
+    location = /config.js {
+        add_header Cache-Control "no-store";
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-cache";
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    # Files with a content hash in the name never change.
+    location ~ "^/assets/.+-[A-Za-z0-9_-]{8}\.(js|css|woff2?)$" {
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    location /assets/ {
+        add_header Cache-Control "public, max-age=3600";
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    location = /api/forms/submit {
+        limit_except POST { deny all; }
+        proxy_pass ${FORMS_UPSTREAM}/submit;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    location = /api/forms/content {
+        limit_except GET { deny all; }
+        proxy_pass ${FORMS_UPSTREAM}/content;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    location /api/forms/submission-status/ {
+        limit_except GET { deny all; }
+        proxy_pass ${FORMS_UPSTREAM}/submission-status/;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    location /api/forms/admin/ {
+        limit_except GET POST { deny all; }
+        # Curators publish the whole content document (up to 512 KB).
+        client_max_body_size 1m;
+        proxy_pass ${FORMS_UPSTREAM}/admin/;
+        include /etc/nginx/snippets/proxy.conf;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    location /api/status/admin/ {
+        limit_except GET POST DELETE { deny all; }
+        proxy_pass ${STATUS_UPSTREAM}/api/admin/;
+        include /etc/nginx/snippets/proxy.conf;
+        add_header Cache-Control "no-store" always;
+        include /etc/nginx/snippets/security-headers.conf;
+    }
+
+    location /api/status/client/ {
+        limit_except GET { deny all; }
+        proxy_pass ${STATUS_UPSTREAM}/api/client/;
+        include /etc/nginx/snippets/proxy.conf;
+    }
+
+    location /api/ {
+        return 404;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
