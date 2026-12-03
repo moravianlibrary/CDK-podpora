@@ -128,7 +128,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.2. Registry: 61854 public documents, 9.0M pages.",
       "cdk_collection": "mzk"
     },
     {
@@ -153,7 +152,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.2 instance (registry code nkp7); CDK's own source code is 'nkp'. The registry also lists a legacy Kramerius 5 instance at www.ndk.cz which 404s on this document. This document also exists in MZK's repository, and without the explicit &source=nkp parameter CDK serves it from MZK - which would have attributed NK's render time to MZK's stack. Registry: 43138 public documents, 14.8M pages.",
       "cdk_collection": "nkp"
     },
     {
@@ -178,7 +176,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.2. Registry: 2859 public documents, 1.4M pages.",
       "cdk_collection": "knav"
     },
     {
@@ -203,7 +200,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1.2. Registry code is mlp, not mkp. Registry: 5644 public documents, 872k pages.",
       "cdk_collection": "mlp"
     },
     {
@@ -228,7 +224,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1.1. Registry: 2960 public documents, 3.3M pages.",
       "cdk_collection": "vkol"
     },
     {
@@ -261,7 +256,6 @@
         }
       },
       "thresholds": null,
-      "notes": "Kramerius 7.0.41. Registry: 3012 public documents, 913230 pages. MAIN ROI is pinned to a stable scan text patch.",
       "cdk_collection": "svkhk"
     },
     {
@@ -286,7 +280,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1. Registry: 35138 public documents, 475865 pages.",
       "cdk_collection": "cuni"
     },
     {
@@ -311,7 +304,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.1.0. Registry: 2769 public documents, 542175 pages. API host is kramerius.uzei.cz; reader site is dk.uzei.cz.",
       "cdk_collection": "uzei"
     },
     {
@@ -336,7 +328,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.2.1. Registry: 535 public documents, 156168 pages.",
       "cdk_collection": "svkkl"
     },
     {
@@ -361,7 +352,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.2.1. Registry: 126 public documents, 55183 pages.",
       "cdk_collection": "kfbz"
     },
     {
@@ -386,7 +376,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1. Disabled: no public document exists in CDK (registry reports 0 public documents), so the image probe is always 403 and the viewer shows an access dialog. Enable once TUL publishes public documents.",
       "cdk_collection": "tul"
     },
     {
@@ -411,7 +400,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.1.3.1. Registry: 106 public documents, 66438 pages. IIIF returns 500 here; CDK falls back to items/{uuid}/image, so the probe uses image/preview (~99 kB).",
       "cdk_collection": "nik"
     },
     {
@@ -436,7 +424,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1. Registry: 233 public documents, 54175 pages.",
       "cdk_collection": "kkp"
     },
     {
@@ -461,7 +448,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1.1. Registry: 76 public documents, 25254 pages.",
       "cdk_collection": "nulk"
     },
     {
@@ -486,7 +472,6 @@
       },
       "roi": null,
       "thresholds": null,
-      "notes": "Kramerius 7.2.1. Disabled: CDK indexes only 10 loose records (pages/issues without their documents), so no KKKV document can be opened in CDK. The library's own API and IIIF work. Enable once CDK indexes the collection.",
       "cdk_collection": "kkkv"
     }
   ]

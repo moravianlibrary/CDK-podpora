@@ -29,7 +29,8 @@ usePageTitle(() => (activeForm.value ? t(activeForm.value.title) : ''))
 const unknownFormRequested = computed(() => Boolean(requested.value) && !resolution.value.found)
 const backTo = computed(() => {
   const from = Array.isArray(route.query.from) ? route.query.from[0] : route.query.from
-  return typeof from === 'string' && from.startsWith('/') ? from : '/'
+  // "//host" and "/\host" would be links to another site.
+  return typeof from === 'string' && /^\/(?![/\\])/.test(from) ? from : '/'
 })
 
 const formState = reactive({})
