@@ -19,16 +19,36 @@ DB_PATH: Path = settings.DATA_DIR / "submissions.db"
 SUBMISSIONS_FILE: Path = settings.DATA_DIR / "submissions.json"
 
 
-def _get_db_connection() -> sqlite3.Connection:
-    conn = sqlite3.connect(DB_PATH, timeout=settings.DB_TIMEOUT_SECONDS)
+def _journal_mode() -> str:
+    mode = settings.SQLITE_JOURNAL_MODE
+    return mode if mode in settings.SQLITE_JOURNAL_MODES else "DELETE"
+
+
+def connect(**kwargs: Any) -> sqlite3.Connection:
+    mode = _journal_mode()
+    conn = sqlite3.connect(DB_PATH, timeout=settings.DB_TIMEOUT_SECONDS, **kwargs)
     conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    conn.execute("PRAGMA synchronous=NORMAL")
+    try:
+        effective = conn.execute(f"PRAGMA journal_mode={mode}").fetchone()[0]
+    except sqlite3.OperationalError:
+        effective = conn.execute("PRAGMA journal_mode").fetchone()[0]
+    conn.execute(f"PRAGMA synchronous={'NORMAL' if effective.upper() == 'WAL' else 'FULL'}")
     return conn
 
 
+def _check_journal_mode() -> None:
+    with closing(connect()) as conn:
+        effective = conn.execute("PRAGMA journal_mode").fetchone()[0]
+    if effective.upper() != _journal_mode():
+        logger.warning(
+            "SQLite journal mode is %s, expected %s (is another process holding the database open?)",
+            effective.upper(),
+            _journal_mode(),
+        )
+
+
 def _init_db() -> None:
-    with closing(_get_db_connection()) as conn, conn:
+    with closing(connect()) as conn, conn:
         conn.execute(
             """
             CREATE TABLE IF NOT EXISTS submissions (
@@ -129,7 +149,7 @@ def _seed_db_from_json() -> None:
     if not SUBMISSIONS_FILE.exists():
         return
 
-    with closing(_get_db_connection()) as conn, conn:
+    with closing(connect()) as conn, conn:
         current_count = conn.execute("SELECT COUNT(1) FROM submissions").fetchone()[0]
         if current_count:
             return
@@ -158,13 +178,14 @@ def _seed_db_from_json() -> None:
 
 def initialize_storage() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
+    _check_journal_mode()
     _init_db()
     if settings.MIGRATE_SUBMISSIONS_JSON:
         _seed_db_from_json()
 
 
 def _fetch_submissions(status: str | None) -> List[Dict[str, Any]]:
-    with closing(_get_db_connection()) as conn, conn:
+    with closing(connect()) as conn, conn:
         base_query = (
             "SELECT submission_id, form, submitted_at, data_json, status, resolved_at, "
             "resolver, resolution_method FROM submissions"
@@ -182,7 +203,7 @@ def _fetch_submissions(status: str | None) -> List[Dict[str, Any]]:
 def _insert_submission(record: Dict[str, Any]) -> None:
     row = _serialize_submission(record)
     try:
-        with closing(_get_db_connection()) as conn, conn:
+        with closing(connect()) as conn, conn:
             conn.execute(
                 """
                 INSERT INTO submissions (
@@ -204,7 +225,7 @@ def _insert_submission(record: Dict[str, Any]) -> None:
 
 
 def _ping() -> None:
-    with closing(_get_db_connection()) as conn:
+    with closing(connect()) as conn:
         conn.execute("SELECT 1 FROM submissions LIMIT 1").fetchone()
 
 
@@ -215,7 +236,7 @@ async def ping() -> None:
 def _submission_exists(submission_id: str) -> bool:
     if not submission_id:
         return False
-    with closing(_get_db_connection()) as conn, conn:
+    with closing(connect()) as conn, conn:
         row = conn.execute(
             "SELECT 1 FROM submissions WHERE submission_id = ?",
             (submission_id,),
@@ -231,7 +252,7 @@ def _update_submission_status(
     resolution_method: str | None,
 ) -> bool:
     try:
-        with closing(_get_db_connection()) as conn, conn:
+        with closing(connect()) as conn, conn:
             cursor = conn.execute(
                 """
                 UPDATE submissions

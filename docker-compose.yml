@@ -40,6 +40,7 @@ services:
       KRAMERIUS_API_URL: "${KRAMERIUS_API_URL:-https://api.ceskadigitalniknihovna.cz/search/api/client/v7.0}"
       KRAMERIUS_ADMIN_ROLES: "${ADMIN_ROLES:-kramerius_admin,k4_admins}"
       TRUSTED_PROXY_HOPS: "${FORMS_TRUSTED_PROXY_HOPS:-1}"
+      SQLITE_JOURNAL_MODE: "${SQLITE_JOURNAL_MODE:-DELETE}"
     volumes:
       - forms-submissions:/data
     restart: unless-stopped

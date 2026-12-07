@@ -68,4 +68,6 @@ localStorage.auth_tokens = JSON.stringify({ accessToken: 'dev-admin' }); locatio
 - `forms`: persistent volume on `/data` (SQLite). Set `TRUSTED_PROXY_HOPS` to the number of proxies that append to `X-Forwarded-For` (frontend nginx = 1, plus an ingress = 2). Health check: `GET /health`.
 - `status`: persistent volume on `/data`, at least 1 GiB of `/dev/shm` for Chromium. Health check: `GET /api/health`.
 - Containers do not run as root: frontend uid 101, backends uid 10001 (the volumes must be writable by it).
-- Run one replica of each backend; both keep state in local files.
+- Production storage is NFS only (no block volumes), including `/data` of both backends. `forms` and `status` must therefore run with `replicas: 1` and `strategy: Recreate` (not the default `RollingUpdate`): two pods must never have the same `/data` open, not even during a rollout.
+- `SQLITE_JOURNAL_MODE` (`forms`): keep `DELETE` (default). `WAL` is unsafe on NFS and is only for a `/data` on a local disk. An existing WAL database is switched to `DELETE` at startup.
+- Back up the `forms` database `/data/submissions.db` with SQLite's online backup (`sqlite3 .backup`, `VACUUM INTO` or Python `Connection.backup`), not with a plain file copy of the running database, and keep the copies off the NFS server.

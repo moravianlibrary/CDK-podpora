@@ -12,3 +12,5 @@ __pycache__/
 *.db-shm
 *.db-wal
 .ruff_cache/
+PROJECT.md
+STATUS.md

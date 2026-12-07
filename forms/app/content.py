@@ -123,10 +123,7 @@ def _change_count(content: Dict[str, Any]) -> int:
 
 
 def _connect() -> sqlite3.Connection:
-    conn = sqlite3.connect(storage.DB_PATH, timeout=settings.DB_TIMEOUT_SECONDS, isolation_level=None)
-    conn.row_factory = sqlite3.Row
-    conn.execute("PRAGMA journal_mode=WAL")
-    return conn
+    return storage.connect(isolation_level=None)
 
 
 def init_content_storage() -> None:

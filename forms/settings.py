@@ -24,6 +24,11 @@ def _env_bool(name: str, default: bool) -> bool:
     return value.strip().lower() in {"1", "true", "yes"}
 
 
+def _env_choice(name: str, default: str, allowed: frozenset[str]) -> str:
+    value = (os.getenv(name) or "").strip().upper()
+    return value if value in allowed else default
+
+
 def _env_set(name: str, default: str = "") -> frozenset[str]:
     return frozenset(part.strip() for part in os.getenv(name, default).split(",") if part.strip())
 
@@ -32,6 +37,8 @@ LOCAL_TIMEZONE = ZoneInfo("Europe/Prague")
 
 DATA_DIR = Path(os.getenv("DATA_DIR") or Path(__file__).resolve().parent / "submissions")
 DB_TIMEOUT_SECONDS = _env_float("DB_TIMEOUT_SECONDS", 30.0)
+SQLITE_JOURNAL_MODES = frozenset({"DELETE", "WAL"})
+SQLITE_JOURNAL_MODE = _env_choice("SQLITE_JOURNAL_MODE", "DELETE", SQLITE_JOURNAL_MODES)
 MIGRATE_SUBMISSIONS_JSON = _env_bool("MIGRATE_SUBMISSIONS_JSON", True)
 
 KRAMERIUS_API_URL = os.getenv("KRAMERIUS_API_URL", "").strip().rstrip("/")
