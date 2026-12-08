@@ -50,7 +50,7 @@ function tooltip(bucket) {
       <span
         v-for="bucket in shown"
         :key="bucket.t"
-        class="pill"
+        class="bar"
         :style="{ background: bucket.samples ? statusColor(bucket.status) : 'transparent' }"
         :title="bucket.samples ? tooltip(bucket) : ''"
       ></span>
@@ -73,14 +73,14 @@ function tooltip(bucket) {
   border-radius: var(--r-sm);
   background: var(--track);
 }
-.pill {
+.bar {
   flex: 1 1 0;
   min-width: 0;
   border-radius: 2px;
   opacity: 0.9;
   transition: opacity 0.1s ease;
 }
-.pill:hover { opacity: 1; }
+.bar:hover { opacity: 1; }
 .caption { display: flex; justify-content: space-between; gap: var(--sp-2); margin-top: var(--sp-1); }
 .uptime-percent { color: var(--ink); font-variant-numeric: tabular-nums; }
 </style>
